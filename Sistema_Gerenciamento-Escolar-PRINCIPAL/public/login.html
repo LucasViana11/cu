@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página de Login - Educação</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ================= MODAL ================= */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-content h3 {
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            margin-bottom: 20px;
+        }
+
+        .modal-content button {
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #1e90ff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h2>Bem-vindo!</h2>
+        </div>
+
+        <div id="message-container"></div>
+
+        <form id="formLogin" novalidate>
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="seu.email@exemplo.com" required>
+                <span class="icon-check">&#10003;</span>
+            </div>
+
+            <div class="input-group">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" placeholder="••••••••••••" required>
+            </div>
+
+            <div class="forgot-password">
+                <a href="forgot-password.html">Esqueceu a senha?</a>
+            </div>
+
+            <button type="submit" class="sign-in-button">Entrar</button>
+        </form>
+
+        <div class="sign-up-link">
+            Não tem uma conta? <a href="register.html">Cadastre-se</a>
+        </div>
+    </div>
+
+    <!-- ================= MODAL DE REENVIO DE VERIFICAÇÃO ================= -->
+    <div id="modal-verificacao" class="modal">
+        <div class="modal-content">
+            <span id="close-modal" class="close">&times;</span>
+            <h3>📩 E-mail não verificado!</h3>
+            <p>Você precisa verificar seu e-mail para fazer login.</p>
+            <button id="btn-resend">Reenviar link de verificação</button>
+            <div id="resend-message"></div>
+        </div>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+
+</html>
